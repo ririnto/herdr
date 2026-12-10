@@ -1554,6 +1554,11 @@ impl TerminalState {
                 Some("startup" | "clear" | "resume" | "compact")
             ) | ("herdr:mastracode", "mastracode", Some("startup"))
                 | ("herdr:hermes", "hermes", Some("startup" | "new" | "resume"))
+                | (
+                    "herdr:freehand",
+                    "freehand",
+                    Some("startup" | "new" | "resume")
+                )
                 | ("herdr:opencode", "opencode", Some("select"))
                 | ("herdr:pi", "pi", Some("new" | "resume" | "fork"))
                 | ("herdr:grok", "grok", Some("new"))
@@ -3054,6 +3059,7 @@ mod tests {
         for (agent, source, label) in [
             (Agent::Kimi, "herdr:kimi", "kimi"),
             (Agent::Kilo, "herdr:kilo", "kilo"),
+            (Agent::Freehand, "herdr:freehand", "freehand"),
         ] {
             let mut terminal = test_terminal();
             terminal.set_detected_state(Some(agent), AgentState::Idle);
